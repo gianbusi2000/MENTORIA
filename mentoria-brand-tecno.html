@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria — Brand System</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* ─── CORE PALETTE ─── */
+    --obsidian: #0B0D11;
+    --graphite: #151820;
+    --slate: #1E222D;
+    --titanium: #2A2F3C;
+    --signal: #3D7AFF;
+    --signal-light: #6B9CFF;
+    --signal-glow: rgba(61, 122, 255, 0.15);
+    --vitality: #00D4AA;
+    --vitality-glow: rgba(0, 212, 170, 0.12);
+    --alert: #FF4D4F;
+    --alert-glow: rgba(255, 77, 79, 0.12);
+    --warm: #FFB347;
+    --warm-glow: rgba(255, 179, 71, 0.10);
+    --ivory: #F0EDE6;
+    --chalk: #D8D4CC;
+    --ash: #8A8680;
+    --fog: #5A5752;
+
+    /* ─── TYPOGRAPHY SCALE ─── */
+    --display-1: clamp(56px, 8vw, 104px);
+    --display-2: clamp(36px, 5vw, 64px);
+    --heading-1: clamp(28px, 3.5vw, 44px);
+    --heading-2: clamp(22px, 2.5vw, 32px);
+    --body-lg: 18px;
+    --body: 15px;
+    --caption: 12px;
+    --micro: 10px;
+
+    /* ─── SPACING ─── */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 64px;
+    --space-xl: 96px;
+    --space-xxl: 140px;
+
+    /* ─── RADIUS ─── */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--ivory);
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── GLOBAL NAV ─── */
+  .brand-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(11,13,17,0.8);
+    border-bottom: 1px solid rgba(240,237,230,0.04);
+  }
+
+  .brand-nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ivory);
+  }
+
+  .brand-nav-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    border: 1px solid rgba(240,237,230,0.1);
+    padding: 6px 16px;
+    border-radius: 100px;
+  }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-xxl) 48px var(--space-xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: 20%; right: -10%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--signal-glow) 0%, transparent 70%);
+    animation: pulse-slow 8s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .cover-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--caption);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: var(--space-lg);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cover-meta::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--signal);
+  }
+
+  .cover-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: var(--display-1);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    max-width: 900px;
+    margin-bottom: var(--space-md);
+    position: relative;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--signal);
+  }
+
+  .cover-sub {
+    font-size: var(--body-lg);
+    line-height: 1.65;
+    color: var(--chalk);
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .cover-version {
+    position: absolute;
+    bottom: 48px; right: 48px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog);
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .brand-section {
+    padding: var(--space-xxl) 48px;
+    border-top: 1px solid rgba(240,237,230,0.05);
+    position: relative;
+  }
+
+  .section-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--micro);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-bottom: var(--space-xs);
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: var(--display-2);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-desc {
+    font-size: var(--body-lg);
+    line-height: 1.7;
+    color: var(--chalk);
+    max-width: 600px;
+    font-weight: 300;
+    margin-bottom: var(--space-xl);
+  }
+
+  /* ─── BRAND ESSENCE ─── */
+  .essence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .essence-card {
+    background: var(--graphite);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+  }
+
+  .essence-card:hover {
+    background: var(--slate);
+  }
+
+  .essence-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+  }
+
+  .essence-card:nth-child(1)::before { background: var(--signal); }
+  .essence-card:nth-child(2)::before { background: var(--vitality); }
+  .essence-card:nth-child(3)::before { background: var(--warm); }
+
+  .essence-icon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 28px;
+    margin-bottom: 24px;
+    opacity: 0.6;
+  }
+
+  .essence-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .essence-card p {
+    font-size: var(--body);
+    line-height: 1.65;
+    color: var(--chalk);
+    font-weight: 300;
+  }
+
+  /* ─── BRAND PROMISE ─── */
+  .promise-block {
+    background: var(--graphite);
+    padding: 80px 64px;
+    border-left: 4px solid var(--signal);
+    margin-bottom: var(--space-xl);
+  }
+
+  .promise-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: var(--heading-1);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    max-width: 720px;
+  }
+
+  .promise-text strong {
+    color: var(--signal);
+    font-weight: 400;
+  }
+
+  /* ─── COLOR PALETTE ─── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .color-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(240,237,230,0.06);
+  }
+
+  .color-swatch {
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 16px;
+  }
+
+  .color-swatch .contrast-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px; right: 12px;
+  }
+
+  .color-info {
+    padding: 16px;
+    background: var(--graphite);
+  }
+
+  .color-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .color-hex {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ash);
+  }
+
+  .color-role {
+    font-size: 11px;
+    color: var(--fog);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ─── PALETTE SECTIONS ─── */
+  .palette-section {
+    margin-bottom: var(--space-lg);
+  }
+
+  .palette-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: var(--caption);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid rgba(240,237,230,0.06);
+  }
+
+  /* ─── TYPOGRAPHY SHOWCASE ─── */
+  .type-specimen {
+    margin-bottom: var(--space-xl);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(240,237,230,0.05);
+    align-items: baseline;
+  }
+
+  .type-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ash);
+    line-height: 1.8;
+  }
+
+  .type-meta span {
+    display: block;
+    color: var(--fog);
+    font-size: 10px;
+  }
+
+  .type-sample-display1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .type-sample-display2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .type-sample-h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .type-sample-body {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--chalk);
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  .type-sample-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--signal-light);
+    background: var(--slate);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+  }
+
+  .type-sample-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  /* ─── FONT STACK BLOCK ─── */
+  .font-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: var(--space-lg);
+  }
+
+  .font-stack-card {
+    background: var(--graphite);
+    padding: 40px;
+  }
+
+  .font-stack-card .font-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 16px;
+  }
+
+  .font-stack-card .font-preview {
+    font-size: 36px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .font-stack-card .font-details {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ash);
+    line-height: 1.8;
+  }
+
+  /* ─── LOGO SECTION ─── */
+  .logo-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .logo-variant {
+    padding: 80px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+  }
+
+  .logo-variant.dark { background: var(--graphite); }
+  .logo-variant.light { background: var(--ivory); }
+  .logo-variant.signal { background: var(--signal); }
+  .logo-variant.minimal { background: var(--slate); }
+
+  .logo-display {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    position: relative;
+  }
+
+  .logo-mark svg { width: 100%; height: 100%; }
+
+  .logo-wordmark {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+
+  .light .logo-wordmark { color: var(--obsidian); }
+
+  .logo-variant-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 20px;
+  }
+
+  .dark .logo-variant-label { color: var(--fog); }
+  .light .logo-variant-label { color: var(--ash); }
+  .signal .logo-variant-label { color: rgba(255,255,255,0.6); }
+  .minimal .logo-variant-label { color: var(--fog); }
+
+  /* ─── SPACING & GRID ─── */
+  .spacing-demo {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .spacing-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spacing-visual {
+    background: var(--signal-glow);
+    border: 1px solid rgba(61, 122, 255, 0.3);
+    border-radius: var(--radius-sm);
+  }
+
+  .spacing-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--ash);
+  }
+
+  /* ─── COMPONENT EXAMPLES ─── */
+  .component-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .component-card {
+    background: var(--graphite);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    border: 1px solid rgba(240,237,230,0.04);
+  }
+
+  .component-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-bottom: 24px;
+  }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    padding: 14px 28px;
+    transition: all 0.3s ease;
+    letter-spacing: -0.01em;
+  }
+
+  .btn-primary {
+    background: var(--signal);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--signal-light); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid rgba(240,237,230,0.15);
+  }
+  .btn-secondary:hover { border-color: var(--signal); color: var(--signal); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--signal-light);
+    padding: 14px 16px;
+  }
+  .btn-ghost:hover { color: var(--ivory); }
+
+  .btn-sm { padding: 10px 20px; font-size: 13px; }
+
+  /* Status pills */
+  .status-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-signal { background: var(--signal-glow); color: var(--signal-light); border: 1px solid rgba(61,122,255,0.2); }
+  .pill-vitality { background: var(--vitality-glow); color: var(--vitality); border: 1px solid rgba(0,212,170,0.2); }
+  .pill-alert { background: var(--alert-glow); color: var(--alert); border: 1px solid rgba(255,77,79,0.2); }
+  .pill-warm { background: var(--warm-glow); color: var(--warm); border: 1px solid rgba(255,179,71,0.2); }
+
+  /* Input */
+  .input-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input-field {
+    background: var(--slate);
+    border: 1px solid rgba(240,237,230,0.08);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    color: var(--ivory);
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+  }
+
+  .input-field:focus { border-color: var(--signal); }
+
+  .input-field::placeholder { color: var(--fog); }
+
+  .input-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--chalk);
+  }
+
+  /* Metric card */
+  .metric-card {
+    background: var(--slate);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .metric-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    color: var(--ivory);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ash);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .metric-trend {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--vitality);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* ─── VOICE & TONE ─── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .voice-card {
+    background: var(--graphite);
+    padding: 48px 40px;
+  }
+
+  .voice-do {
+    border-top: 3px solid var(--vitality);
+  }
+
+  .voice-dont {
+    border-top: 3px solid var(--alert);
+  }
+
+  .voice-card h4 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .voice-do h4 { color: var(--vitality); }
+  .voice-dont h4 { color: var(--alert); }
+
+  .voice-card ul {
+    list-style: none;
+  }
+
+  .voice-card li {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--chalk);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(240,237,230,0.04);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .voice-do li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--vitality);
+    font-size: 13px;
+  }
+
+  .voice-dont li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: var(--alert);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+  }
+
+  /* ─── TONE SPECTRUM ─── */
+  .tone-spectrum {
+    background: var(--graphite);
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+  }
+
+  .tone-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--signal) 0%, var(--vitality) 35%, var(--warm) 65%, var(--alert) 100%);
+    margin: 32px 0 16px;
+    position: relative;
+  }
+
+  .tone-pointer {
+    position: absolute;
+    top: -8px;
+    left: 28%;
+    width: 22px; height: 22px;
+    background: var(--ivory);
+    border-radius: 50%;
+    border: 3px solid var(--obsidian);
+    box-shadow: 0 0 0 2px var(--signal-light);
+  }
+
+  .tone-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--fog);
+    text-transform: uppercase;
+  }
+
+  /* ─── ICONOGRAPHY ─── */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .icon-cell {
+    background: var(--graphite);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transition: background 0.3s;
+  }
+
+  .icon-cell:hover { background: var(--slate); }
+
+  .icon-cell svg {
+    width: 28px; height: 28px;
+    stroke: var(--ivory);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .icon-cell span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--fog);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── IMAGERY ─── */
+  .imagery-guidelines {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: var(--space-lg);
+  }
+
+  .imagery-card {
+    background: var(--graphite);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .imagery-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+  }
+
+  .imagery-card:nth-child(1)::before {
+    background: linear-gradient(135deg, var(--signal) 0%, transparent 60%);
+  }
+  .imagery-card:nth-child(2)::before {
+    background: linear-gradient(135deg, var(--vitality) 0%, transparent 60%);
+  }
+  .imagery-card:nth-child(3)::before {
+    background: linear-gradient(135deg, var(--warm) 0%, transparent 60%);
+  }
+
+  .imagery-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .imagery-card p {
+    font-size: 13px;
+    color: var(--chalk);
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ─── FOOTER ─── */
+  .brand-footer {
+    padding: 48px;
+    border-top: 1px solid rgba(240,237,230,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand-footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .brand-nav, .cover, .brand-section { padding-left: 24px; padding-right: 24px; }
+    .essence-grid, .font-stack-grid, .voice-grid, .logo-showcase, .component-grid { grid-template-columns: 1fr; }
+    .imagery-guidelines, .icon-grid { grid-template-columns: repeat(2, 1fr); }
+    .palette-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-row { grid-template-columns: 1fr; gap: 12px; }
+    .metrics-row { grid-template-columns: 1fr; }
+    .promise-block { padding: 48px 32px; }
+    .tone-spectrum { padding: 32px 24px; }
+    .brand-footer { flex-direction: column; gap: 12px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cover-meta, .cover-title, .cover-sub {
+    animation: fadeUp 0.8s ease-out backwards;
+  }
+  .cover-title { animation-delay: 0.15s; }
+  .cover-sub { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="brand-nav">
+  <div class="brand-nav-logo">Mentoria</div>
+  <div class="brand-nav-label">Brand System v1.0</div>
+</nav>
+
+<!-- ════════════════════ COVER ════════════════════ -->
+<section class="cover">
+  <p class="cover-meta">Brand System — Marzo 2026</p>
+  <h1 class="cover-title">
+    Il linguaggio<br>
+    della <em>resilienza</em><br>
+    operativa.
+  </h1>
+  <p class="cover-sub">
+    Guida completa all'identità visiva e verbale di Mentoria — 
+    la piattaforma SaaS di protezione e potenziamento per founder 
+    di startup ad alta intensità.
+  </p>
+  <span class="cover-version">v1.0 — Internal</span>
+</section>
+
+<!-- ════════════════════ 01 BRAND ESSENCE ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">01</p>
+  <h2 class="section-title">Brand Essence</h2>
+  <p class="section-desc">
+    Mentoria esiste in uno spazio preciso: tra la performance ad altissimo livello 
+    e la sostenibilità umana. Non è wellness. È infrastruttura operativa per chi 
+    non può permettersi di cedere.
+  </p>
+
+  <div class="essence-grid">
+    <div class="essence-card">
+      <div class="essence-icon">⎔</div>
+      <h3>Protezione</h3>
+      <p>Monitoraggio proattivo del deterioramento cognitivo ed emotivo. 
+         Come un sistema diagnostico per l'asset più critico: il founder.</p>
+    </div>
+    <div class="essence-card">
+      <div class="essence-icon">△</div>
+      <h3>Potenziamento</h3>
+      <p>Strumenti e protocolli per mantenere la lucidità decisionale 
+         quando la pressione è al massimo. Performance sotto stress.</p>
+    </div>
+    <div class="essence-card">
+      <div class="essence-icon">◉</div>
+      <h3>Durata</h3>
+      <p>Non sprint, maratona. Architettura per la sostenibilità a lungo termine 
+         dell'energia, della motivazione e della capacità di leadership.</p>
+    </div>
+  </div>
+
+  <div class="promise-block">
+    <p class="promise-text">
+      Mentoria è il <strong>sistema operativo del founder</strong> — 
+      perché il capitale umano è il primo asset su cui investono gli investitori, 
+      e il primo a <strong>deteriorarsi sotto pressione</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ════════════════════ 02 LOGO ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">02</p>
+  <h2 class="section-title">Logo & Marchio</h2>
+  <p class="section-desc">
+    Il logomark rappresenta uno scudo aperto — protezione senza chiusura. 
+    Il wordmark usa Instrument Serif per coniugare autorevolezza e umanità.
+  </p>
+
+  <div class="logo-showcase">
+    <div class="logo-variant dark">
+      <div class="logo-display">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4 L6 12 L6 28 L20 36 L34 28 L34 12 Z" stroke="#3D7AFF" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 14 L20 26" stroke="#3D7AFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="11" r="2" fill="#3D7AFF"/>
+          </svg>
+        </div>
+        <span class="logo-wordmark">Mentoria</span>
+      </div>
+      <span class="logo-variant-label">Primary — Dark</span>
+    </div>
+
+    <div class="logo-variant light">
+      <div class="logo-display">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4 L6 12 L6 28 L20 36 L34 28 L34 12 Z" stroke="#0B0D11" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 14 L20 26" stroke="#0B0D11" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="11" r="2" fill="#0B0D11"/>
+          </svg>
+        </div>
+        <span class="logo-wordmark">Mentoria</span>
+      </div>
+      <span class="logo-variant-label">Primary — Light</span>
+    </div>
+
+    <div class="logo-variant signal">
+      <div class="logo-display">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4 L6 12 L6 28 L20 36 L34 28 L34 12 Z" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 14 L20 26" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="11" r="2" fill="white"/>
+          </svg>
+        </div>
+        <span class="logo-wordmark" style="color:white">Mentoria</span>
+      </div>
+      <span class="logo-variant-label">Reversed — Signal</span>
+    </div>
+
+    <div class="logo-variant minimal">
+      <div class="logo-display">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4 L6 12 L6 28 L20 36 L34 28 L34 12 Z" stroke="#3D7AFF" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 14 L20 26" stroke="#3D7AFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="11" r="2" fill="#3D7AFF"/>
+          </svg>
+        </div>
+      </div>
+      <span class="logo-variant-label">Mark Only</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 03 COLORI ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">03</p>
+  <h2 class="section-title">Palette Colori</h2>
+  <p class="section-desc">
+    Una palette scura e strumentale — come una control room. 
+    Ogni colore ha una funzione semantica precisa: 
+    Signal per azione, Vitality per salute, Alert per attenzione, Warm per progresso.
+  </p>
+
+  <div class="palette-section">
+    <p class="palette-label">Fondamentali — Superfici</p>
+    <div class="palette-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#0B0D11;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Obsidian</div>
+          <div class="color-hex">#0B0D11</div>
+          <div class="color-role">Background primario</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#151820;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Graphite</div>
+          <div class="color-hex">#151820</div>
+          <div class="color-role">Card, pannelli elevati</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1E222D;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Slate</div>
+          <div class="color-hex">#1E222D</div>
+          <div class="color-role">Input, elementi interattivi</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#2A2F3C;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Titanium</div>
+          <div class="color-hex">#2A2F3C</div>
+          <div class="color-role">Hover, bordi attivi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-section">
+    <p class="palette-label">Semantici — Funzionali</p>
+    <div class="palette-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#3D7AFF;">
+          <div class="contrast-dot" style="background:white;"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Signal</div>
+          <div class="color-hex">#3D7AFF</div>
+          <div class="color-role">CTA, azione primaria, focus</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#00D4AA;">
+          <div class="contrast-dot" style="background:var(--obsidian);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Vitality</div>
+          <div class="color-hex">#00D4AA</div>
+          <div class="color-role">Salute, successo, trend positivo</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FF4D4F;">
+          <div class="contrast-dot" style="background:white;"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Alert</div>
+          <div class="color-hex">#FF4D4F</div>
+          <div class="color-role">Attenzione, deterioramento, rischio</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#FFB347;">
+          <div class="contrast-dot" style="background:var(--obsidian);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Warm</div>
+          <div class="color-hex">#FFB347</div>
+          <div class="color-role">Progresso, in corso, cautela</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="palette-section">
+    <p class="palette-label">Tipografici — Testi</p>
+    <div class="palette-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F0EDE6;">
+          <div class="contrast-dot" style="background:var(--obsidian);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Ivory</div>
+          <div class="color-hex">#F0EDE6</div>
+          <div class="color-role">Testo primario, titoli</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#D8D4CC;">
+          <div class="contrast-dot" style="background:var(--obsidian);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Chalk</div>
+          <div class="color-hex">#D8D4CC</div>
+          <div class="color-role">Testo body, descrizioni</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#8A8680;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Ash</div>
+          <div class="color-hex">#8A8680</div>
+          <div class="color-role">Label, caption, metadati</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#5A5752;">
+          <div class="contrast-dot" style="background:var(--ivory);"></div>
+        </div>
+        <div class="color-info">
+          <div class="color-name">Fog</div>
+          <div class="color-hex">#5A5752</div>
+          <div class="color-role">Placeholder, testo disabilitato</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 04 TIPOGRAFIA ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">04</p>
+  <h2 class="section-title">Tipografia</h2>
+  <p class="section-desc">
+    Tre famiglie con ruoli distinti: Instrument Serif per l'autorevolezza, 
+    Manrope per la chiarezza operativa, IBM Plex Mono per i dati e i sistemi.
+  </p>
+
+  <div class="font-stack-grid">
+    <div class="font-stack-card">
+      <div class="font-label">Display + Titoli</div>
+      <div class="font-preview" style="font-family:'Instrument Serif',serif; font-style:italic;">Instrument Serif</div>
+      <div class="font-details">
+        Weights: 400, Italic<br>
+        Uso: Hero, H1, metriche grandi, brand moments<br>
+        Tracking: -0.04em → -0.02em
+      </div>
+    </div>
+    <div class="font-stack-card">
+      <div class="font-label">UI + Body</div>
+      <div class="font-preview" style="font-family:'Manrope',sans-serif; font-weight:700;">Manrope</div>
+      <div class="font-details">
+        Weights: 300, 400, 500, 600, 700, 800<br>
+        Uso: Body, button, heading UI, nav<br>
+        Tracking: -0.01em → 0
+      </div>
+    </div>
+    <div class="font-stack-card">
+      <div class="font-label">Dati + Sistema</div>
+      <div class="font-preview" style="font-family:'IBM Plex Mono',monospace; font-weight:500;">IBM Plex Mono</div>
+      <div class="font-details">
+        Weights: 400, 500, 600<br>
+        Uso: Label, codice, KPI, tag, status<br>
+        Tracking: +0.04em → +0.25em
+      </div>
+    </div>
+  </div>
+
+  <div class="type-specimen" style="margin-top:var(--space-lg);">
+    <div class="type-row">
+      <div class="type-meta">
+        Display 1<br>
+        <span>Instrument Serif 400</span>
+        <span>-0.04em · 0.92</span>
+      </div>
+      <div class="type-sample-display1">Proteggi il tuo asset.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        Display 2<br>
+        <span>Instrument Serif 400</span>
+        <span>-0.03em · 1.05</span>
+      </div>
+      <div class="type-sample-display2">Performance sostenibile</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        Heading 1<br>
+        <span>Manrope 700</span>
+        <span>-0.01em · 1.25</span>
+      </div>
+      <div class="type-sample-h1">Lucidità decisionale sotto pressione</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        Body<br>
+        <span>Manrope 300</span>
+        <span>0 · 1.7</span>
+      </div>
+      <div class="type-sample-body">Il deterioramento è invisibile finché non è troppo tardi. Tre persone che stanno portando avanti un'azienda sono l'asset più importante. La più grande realizzazione è capire quanto le persone siano importanti davvero.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        Mono / Data<br>
+        <span>IBM Plex Mono 500</span>
+        <span>+0.04em</span>
+      </div>
+      <div class="type-sample-mono">stress_index: 72 → trend: declining ↓</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        Caption / Label<br>
+        <span>IBM Plex Mono 400</span>
+        <span>+0.2em · uppercase</span>
+      </div>
+      <div class="type-sample-caption">Sessione completata — 14 Mar 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 05 ICONOGRAFIA ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">05</p>
+  <h2 class="section-title">Iconografia</h2>
+  <p class="section-desc">
+    Icone lineari, stroke 1.5px, rounded caps. Stile strumentale e clinico. 
+    Ogni icona comunica funzione, non decorazione.
+  </p>
+
+  <div class="icon-grid">
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Protezione</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>Sessione</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Monitoraggio</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>Alert</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Metriche</span>
+    </div>
+    <div class="icon-cell">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Team</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 06 SPACING ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">06</p>
+  <h2 class="section-title">Spacing & Grid</h2>
+  <p class="section-desc">
+    Sistema di spacing a base 8px. Griglia a 12 colonne con gutter 24px. 
+    Lo spazio bianco è intenzionale: respiro = chiarezza.
+  </p>
+
+  <div class="spacing-demo">
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:8px; height:8px;"></div>
+      <span class="spacing-label">XS · 8</span>
+    </div>
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:16px; height:16px;"></div>
+      <span class="spacing-label">SM · 16</span>
+    </div>
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:32px; height:32px;"></div>
+      <span class="spacing-label">MD · 32</span>
+    </div>
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:64px; height:64px;"></div>
+      <span class="spacing-label">LG · 64</span>
+    </div>
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:96px; height:96px;"></div>
+      <span class="spacing-label">XL · 96</span>
+    </div>
+    <div class="spacing-block">
+      <div class="spacing-visual" style="width:140px; height:140px;"></div>
+      <span class="spacing-label">XXL · 140</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 07 COMPONENTI ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">07</p>
+  <h2 class="section-title">Componenti UI</h2>
+  <p class="section-desc">
+    Componenti base del design system. Stile strumentale: 
+    alta funzionalità, basso rumore visivo, ogni elemento ha uno scopo.
+  </p>
+
+  <div class="component-grid">
+    <div class="component-card">
+      <div class="component-label">Bottoni</div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Inizia sessione</button>
+        <button class="btn btn-secondary">Dettagli</button>
+        <button class="btn btn-ghost">Scopri →</button>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-primary btn-sm">Small CTA</button>
+        <button class="btn btn-secondary btn-sm">Small Alt</button>
+      </div>
+    </div>
+
+    <div class="component-card">
+      <div class="component-label">Status Pills</div>
+      <div class="status-row">
+        <span class="pill pill-signal">In sessione</span>
+        <span class="pill pill-vitality">Stabile</span>
+        <span class="pill pill-warm">Monitorare</span>
+        <span class="pill pill-alert">Critico</span>
+      </div>
+    </div>
+
+    <div class="component-card">
+      <div class="component-label">Input</div>
+      <div class="input-demo">
+        <label class="input-label">Come ti senti oggi?</label>
+        <input type="text" class="input-field" placeholder="Descrivi il tuo stato attuale...">
+      </div>
+    </div>
+
+    <div class="component-card">
+      <div class="component-label">Metriche Dashboard</div>
+      <div class="metrics-row">
+        <div class="metric-card">
+          <span class="metric-label">Stress Index</span>
+          <span class="metric-value">72</span>
+          <span class="metric-trend">↓ -8% vs settimana scorsa</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Focus Score</span>
+          <span class="metric-value">85</span>
+          <span class="metric-trend">↑ +12%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Sessioni</span>
+          <span class="metric-value">14</span>
+          <span class="metric-trend" style="color:var(--warm);">— stabile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 08 VOICE & TONE ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">08</p>
+  <h2 class="section-title">Voice & Tone</h2>
+  <p class="section-desc">
+    Mentoria parla come un flight surgeon della NASA: 
+    competenza assoluta, zero sensazionalismo, rispetto profondo 
+    per chi sta affrontando qualcosa di difficile.
+  </p>
+
+  <div class="tone-spectrum">
+    <p class="palette-label">Spettro di tono</p>
+    <div style="display:flex; gap:48px; margin-bottom:8px;">
+      <div>
+        <p style="font-family:'Manrope'; font-size:14px; font-weight:600; margin-bottom:4px;">Mentoria si posiziona qui</p>
+        <p style="font-family:'IBM Plex Mono'; font-size:11px; color:var(--ash);">Competente, calmo, diretto, umano</p>
+      </div>
+    </div>
+    <div class="tone-bar">
+      <div class="tone-pointer"></div>
+    </div>
+    <div class="tone-labels">
+      <span>Clinico</span>
+      <span>Professionale</span>
+      <span>Empatico</span>
+      <span>Emotivo</span>
+    </div>
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card voice-do">
+      <h4>✓ Così parliamo</h4>
+      <ul>
+        <li>Dati, non opinioni. "Il tuo livello di stress è aumentato del 23% in due settimane."</li>
+        <li>Diretto e rispettoso. "Questo pattern indica un rischio. Vediamo come intervenire."</li>
+        <li>Linguaggio da performance. "Lucidità decisionale", "capacità operativa", "sostenibilità".</li>
+        <li>Frasi corte. Ritmo alto. Come un briefing.</li>
+        <li>Il founder è competente. Noi forniamo strumenti, non giudizi.</li>
+      </ul>
+    </div>
+    <div class="voice-card voice-dont">
+      <h4>✗ Mai così</h4>
+      <ul>
+        <li>"Prenditi cura di te" — troppo generico, troppo wellness.</li>
+        <li>"Devi rallentare" — non è nostro compito dirlo.</li>
+        <li>"Come ti senti veramente?" — non siamo terapeuti.</li>
+        <li>Linguaggio motivazionale. Niente "Credi in te stesso" o "Ce la puoi fare".</li>
+        <li>Tono paternalistico o condiscendente. Mai.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 09 IMAGERY ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">09</p>
+  <h2 class="section-title">Direzione Visiva</h2>
+  <p class="section-desc">
+    L'immaginario di Mentoria evoca control room, non spa. 
+    Cockpit, non retreat. Architettura di sistemi, non paesaggi rilassanti.
+  </p>
+
+  <div class="imagery-guidelines">
+    <div class="imagery-card">
+      <h4>Metafore visive</h4>
+      <p>Control room. Cockpit. Sala operativa. Strumentazione di precisione. L'estetica del monitoraggio professionale.</p>
+    </div>
+    <div class="imagery-card">
+      <h4>Fotografia</h4>
+      <p>Founder al lavoro, non in posa. Momenti reali di concentrazione. Luce naturale, grana, imperfezione controllata.</p>
+    </div>
+    <div class="imagery-card">
+      <h4>Data visualization</h4>
+      <p>Grafici puliti, minimalisti. Palette semantica coerente. I dati sono il cuore visivo del prodotto — mai decorativi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ 10 PRINCIPI ════════════════════ -->
+<section class="brand-section">
+  <p class="section-number">10</p>
+  <h2 class="section-title">Principi di Design</h2>
+
+  <div class="essence-grid">
+    <div class="essence-card">
+      <div class="essence-icon" style="color:var(--signal);">01</div>
+      <h3>Funzione prima di forma</h3>
+      <p>Ogni elemento nell'interfaccia deve avere una ragione di esistere. Se non aiuta il founder a prendere una decisione migliore, non serve.</p>
+    </div>
+    <div class="essence-card">
+      <div class="essence-icon" style="color:var(--vitality);">02</div>
+      <h3>Calma operativa</h3>
+      <p>L'interfaccia deve ridurre il carico cognitivo, non aumentarlo. Spazio, silenzio visivo, gerarchia chiara. Come un cockpit ben progettato.</p>
+    </div>
+    <div class="essence-card">
+      <div class="essence-icon" style="color:var(--warm);">03</div>
+      <h3>Trasparenza radicale</h3>
+      <p>I dati parlano. Nessun addolcimento, nessun nascondimento. Il founder merita la verità — presentata in modo utile e azionabile.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="brand-footer">
+  <p>Mentoria — Brand System</p>
+  <p>v1.0 · Marzo 2026 · Documento Interno</p>
+</footer>
+
+</body>
+</html>
